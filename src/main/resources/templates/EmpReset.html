@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Employee Reset page</title>
+	<!--bootsrap-->
+		<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+	
+	<!-- Fonts -->
+		  <link href="https://fonts.googleapis.com" rel="preconnect">
+		  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+		  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;
+		      0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;
+			  0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;
+			  0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" 
+			  rel="stylesheet">
+			  
+		 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>	  
+
+		<!--  Bootstrap Icons -->
+	    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+		
+		<!--main.css-->
+		<link href="css/emp.css" rel="stylesheet">
+  </head>
+  <body>
+	<nav class="navbar fixed-top">
+	  <div class="container-fluid">		
+		  <a class="navbar-brand" href="#">
+			📖 Library East
+		   </a>	   
+	  </div>
+	  <ul class="navbar-nav ms-auto">
+			<li class="nav-item active">
+			  	 <a class="nav-link" th:href="@{/empSignin}">Back</a>
+		    </li>		  
+	   </ul>
+	</nav>
+	
+  <main>
+	<div class="container card" >
+			<div th:if="${res != null}"
+				     class="alert alert-dismissible fade show mt-3"
+				     th:classappend="${res == 'ALREADY IN DB'} ? ' alert-danger' : ' alert-success'"
+				     role="alert">
+
+				    <span th:text="${res}"></span>
+				    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+				</div>
+				
+	<section class="search-section">
+		<div>
+		   <form th:action="@{/searchEmp}" th:object="${getIdDto}" method="post">
+		        <h3>FIND YOUR ID</h3>
+		        <div class="mb-3">
+		            <label class="form-label">Employee ID</label>
+		            <input type="text" class="form-control" th:field="*{emp_id}" required>
+		            <span class="text-danger mt-1" th:if="${#fields.hasErrors('emp_id')}"
+		                  th:errors="*{emp_id}">
+		            </span>
+		        </div>
+		        <button type="submit" class="btn btn-primary">SEARCH</button>
+		    </form>
+		</div>
+		<div  class="show-card card mb-2">
+		   <form th:object="${updateDto}" method="post">
+				<label class="form-label">01. Employee ID</label>
+				<input type="text" th:field="*{emp_id}" class="form-control" readonly>
+				
+				<label class="form-label">02. Role ID</label>
+				<input type="text" th:field="*{role_id}"  class="form-control" readonly>
+				
+				<label class="form-label">03. First Name</label>
+				<input type="text" th:field="*{first_name}" class="form-control" readonly>
+				
+				<label class="form-label">04. Last Name</label>
+				<input type="text" th:field="*{last_name}" class="form-control" readonly>
+
+				<label class="form-label">05. Email</label>
+				<input type="text" th:field="*{email}" class="form-control" readonly>
+				
+				<label class="form-label">06. Phone</label>
+				<input type="text" th:field="*{phone}" class="form-control" readonly>
+				
+				<label class="form-label">07. Password</label>
+				<input type="text" th:field="*{password}" class="form-control" readonly>	
+				
+				<label class="form-label">08. Address</label>
+				<input type="text" th:field="*{address}" class="form-control" readonly>
+
+				<label class="form-label">09. Join Date</label>
+				<input type="text" th:field="*{join_date}" class="form-control" readonly>
+				
+				<label class="form-label">10. Status</label>
+				<input type="text" th:field="*{status}" class="form-control" readonly>
+				
+				<label class="form-label">11. Create at</label>
+				<input type="text" th:field="*{create_date}" class="form-control" readonly>						
+		  </form>			
+		</div>		
+	</section>	
+	<hr>
+	<br>
+	<section class="update-section">
+		<div>
+			<form th:action="@{/updateEmp}" th:object="${updateDto}" method="post">
+				<h3>MAKE YOUR UPDATES</h3>
+					<div class="mb-3">
+					    <label for="bookingId"  class="form-label">01. Employee ID</label>
+					    <input type="text" th:field="*{emp_id}" class="form-control" readonly>
+					</div>
+
+					<div class="mb-3">
+					    <label class="form-label">02. Role ID of the Employee</label>
+					   <input type="text" class="form-control" th:field="*{role_id}">
+						<span th:if="${#fields.hasErrors('role_id')}" th:errors="*{role_id}"  
+												 class="text-danger"> </span>
+					</div>
+				
+					<div class="mb-3">
+					    <label class="form-label">03. First Name</label>
+					    <input type="text" class="form-control" th:field="*{first_name}">
+						<span th:if="${#fields.hasErrors('first_name')}" th:errors="*{first_name}"  
+																 class="text-danger"> </span>
+			        </div>
+					
+					<div class="mb-3">
+		  			    <label class="form-label">04. Last Name</label>
+		  			   <input type="text" class="form-control" th:field="*{last_name}">
+						<span th:if="${#fields.hasErrors('last_name')}" th:errors="*{last_name}"  
+																 class="text-danger"> </span>
+		  			</div>
+					 
+				    <div class="mb-3">
+		  			    <label class="form-label">05. Email</label>
+		  			   <input type="email" class="form-control" th:field="*{email}">
+						<span th:if="${#fields.hasErrors('email')}" th:errors="*{email}"  
+																 class="text-danger"> </span>
+		  			 </div>
+					 
+				
+					 <div class="mb-3">
+		  			    <label class="form-label">06. Phone</label>
+		  			    <input type="number" class="form-control" th:field="*{phone}">
+						<span th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"  
+																 class="text-danger"> </span>
+		  			  </div>
+					  <div class="mb-3">
+		  			    <label class="form-label">07. Password</label> 
+		  			    <input type="password" class="form-control" th:field="*{password}">
+						<span th:if="${#fields.hasErrors('password')}" th:errors="*{password}"  
+																 class="text-danger"> </span>
+		  			  </div>
+					  
+					  <div class="mb-3">
+			  			    <label class="form-label">08. Address</label>
+							<textarea class="form-control" th:field="*{address}" rows="4"></textarea>
+			  			<span th:if="${#fields.hasErrors('address')}" th:errors="*{address}"  
+			  													 class="text-danger"> </span>
+			  			  </div>
+			  		  <div class="mb-3">
+			  			    <label class="form-label">09. Date of your Join</label>
+			  			    <input type="date" class="form-control" th:field="*{join_date}">
+			  			<span th:if="${#fields.hasErrors('join_date')}" th:errors="*{join_date}"  
+			  													 class="text-danger"> </span>
+			  			  </div>
+			  		  <div class="mb-3">
+			  			    <label  class="form-label">10. Status</label>
+							 <select class="form-control" th:field="*{status}">
+							       <option value="">--Select--</option>
+							       <option value="AVAILABLE">Active</option>
+							       <option value="UNAVAILABLE">Inactive</option>
+							 </select>
+			  			<span th:if="${#fields.hasErrors('status')}" th:errors="*{status}"  
+			  													 class="text-danger"> </span>
+			  			  </div>
+			  		  <div class="mb-3">
+			  			    <label class="form-label">11. Create at</label> 
+			  			    <input type="date" class="form-control" th:field="*{create_date}">
+			  			<span th:if="${#fields.hasErrors('create_date')}" th:errors="*{create_date}"  
+			  													 class="text-danger"> </span>
+			  			  </div>
+										  
+					<button type="submit" class="btn btn-primary">UPDATE</button>	
+		    </form>
+	</section>	
+	<hr>
+	<br>
+	<section class="delete-section">
+		<form th:action="@{/deleteEmp}" method="post"
+			 onsubmit="return confirm('Are you sure you want to delete this Employee?');">
+				<h3>DELETE HERE</h3>
+			    <div class="mb-3">
+				    <label class="form-label">EMPLOYEE ID</label>
+				    <input type="text"  name="emp_id" class="form-control">
+				</div>
+				<button type="submit" class="btn btn-danger">DELETE</button>	
+		</form>
+	</section>			
+				
+				
+  </main>
+	<!-- Bootstrap JS  -->
+		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

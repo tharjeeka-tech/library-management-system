@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Borrow  page</title>
+	<!--bootsrap-->
+		<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+	
+	<!-- Fonts -->
+		  <link href="https://fonts.googleapis.com" rel="preconnect">
+		  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+		  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;
+		      0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;
+			  0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;
+			  0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" 
+			  rel="stylesheet">
+			  
+		 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>	  
+
+		<!--  Bootstrap Icons -->
+	    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+		
+		<!--main.css-->
+		<link href="css/design.css" rel="stylesheet">
+  </head>
+  <body>
+	<nav class="navbar fixed-top">
+	  <div class="container-fluid">		
+		  <a class="navbar-brand" href="#">
+			📖 Library East
+		   </a>	   
+	  </div>
+	  <ul class="navbar-nav ms-auto">
+			<li class="nav-item active">
+			  	 <a class="nav-link" th:href="@{/memDashboard}">Back</a>
+		    </li>		  
+	   </ul>
+	</nav>
+	
+  <main>
+	<div class="container card" >
+				<div th:if="${res != null}"
+				     class="alert alert-dismissible fade show mt-3"
+				     th:classappend="${res == 'ALREADY IN DB'} ? ' alert-danger' : ' alert-success'"
+				     role="alert">
+
+				    <span th:text="${res}"></span>
+				    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+				</div>
+				
+				<h3>Borrow Your Book here!</h3>
+				<form th:action="@{/borrowInsert}" th:object="${insertDto}" method="post">
+					
+				  <div class="mb-3">
+				    <label class="form-label">01. Member Id</label>
+				    <input type="text" class="form-control" th:field="*{member_id}">
+					<span th:if="${#fields.hasErrors('member_id')}" th:errors="*{member_id}"  
+											 class="text-danger"> </span>
+				  </div>
+				  <div class="mb-3">
+				    <label class="form-label">02. Copy Id</label>
+				    <input type="text" class="form-control" th:field="*{copy_id}">
+					<span th:if="${#fields.hasErrors('copy_id')}" th:errors="*{copy_id}"  
+															 class="text-danger"> </span>
+				  </div>
+				  <div class="mb-3">
+	  			     <label class="form-label">03. Issued by</label>
+					 <select class="form-control" th:field="*{issued_by}">
+						<option value="">-- Select Status --</option>
+					    <option value="ADMIN1">Admin1</option>
+					    <option value="ADMIN2">Admin2</option>
+					 </select>
+					 <span th:if="${#fields.hasErrors('issued_by')}" th:errors="*{issued_by}"  
+															 class="text-danger"> </span>
+	  			  </div>
+				  
+				  <div class="mb-3">
+  	  			    <label class="form-label">04. Issued Date</label>
+  	  			    <input type="text" class="form-control" th:field="*{issued_date}">
+  					<span th:if="${#fields.hasErrors('issued_date')}" th:errors="*{issued_date}"  
+  															 class="text-danger"> </span>
+  	  			  </div>
+				  <div class="mb-3">
+	  			    <label class="form-label">05. Status of the Borrow</label>
+					<select class="form-control" th:field="*{status}">
+						<option value="">-- Select Status --</option>
+					    <option value="PENDING">Pending</option>
+					    <option value="BORROWED">Borrowed</option>
+					    <option value="RETURNED">Returned</option>
+					    <option value="OVERDUE">Overdue</option>
+					    <option value="CANCELLED">Cancelled</option>
+					 </select>
+					<span th:if="${#fields.hasErrors('status')}" th:errors="*{status}"  
+															 class="text-danger"> </span>
+	  			  </div>
+				 
+				  <button type="submit" class="btn btn-primary">Submit</button>
+				</form>
+				
+				<a  class="btn btn-primary" type="button" th:href="@{/borrowReset}">Reset</a>
+			</div>
+				
+  </main>
+	<!-- Bootstrap JS  -->
+		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

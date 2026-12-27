@@ -1,0 +1,37 @@
+package ISR.LibraryEast.dto;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+
+public class Member_loginDto {
+
+
+	@NotBlank(message = "Enter the email.")
+	@Pattern(regexp = "^[a-zA-Z0-9_+&*-]+(?:\\.[a-zA-Z0-9_+&*-]+)*@"
+			+ "(?:[a-zA-Z0-9-]+\\.)+[a-zA-Z]{2,7}$", message = "Invalid email format")
+	private String email;
+	
+	@NotBlank(message = "Enter the password.")
+	@Pattern( regexp = "^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=]).{4,}$",
+    message = "Password must contain at least:\n-1 digit\n-1 lowercase\n-1 "
+    		+ "uppercase\n-1 special character\n-Minimum 4 characters")
+	private String password;
+
+	public String getEmail() {
+		return email;
+	}
+
+	public void setEmail(String email) {
+		this.email = email;
+	}
+
+	public String getPassword() {
+		return password;
+	}
+
+	public void setPassword(String password) {
+		this.password = password;
+	}
+
+	
+}

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Book Keeper dashboard page</title>
+	
+	<!--bootsrap-->
+		<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+	
+	<!-- Fonts -->
+	  <link href="https://fonts.googleapis.com" rel="preconnect">
+	  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+	  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;
+	      0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;
+		  0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;
+		  0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" 
+		  rel="stylesheet">
+		  
+  <!--main.css-->
+  	<link href="css/employeeDashboard.css" rel="stylesheet">	  
+	
+  </head>
+  <body>
+	<nav class="navbar navbar-expand-xl navbar-dark main-navbar fixed-top">
+	  <div class="container-fluid flex-xl-column align-items-xl-start">
+
+	    <span class="header text-white fs-4 mb-xl-4">📖 Library East</span>
+
+	    <button class="navbar-toggler" type="button" 
+	            data-bs-toggle="collapse" 
+	            data-bs-target="#navbarText">
+	      <span class="navbar-toggler-icon"></span>
+	    </button>
+	    <div class="collapse navbar-collapse w-100" id="navbarText">
+	      <ul class="navbar-nav ms-auto ms-xl-0 flex-xl-column w-100">
+			
+			<li class="nav-item">
+			  <a class="nav-link"  href="#book" >📝Books </a>  
+			</li>									
+					
+			<li class="nav-item">
+			  <a class="nav-link"  href="#bookCategory" >📝Book Category </a>
+			</li>
+			
+			<li class="nav-item">
+			  <a class="nav-link"  href="#bookCopy" >📝Book Copy </a>  
+			</li>
+			<li class="nav-item">
+			  <a class="nav-link" href="#bookShelf" >📝Book Shelf </a>  
+			</li>
+		
+			<li class="nav-item">
+			  <a class="nav-link"  th:href="@{/bookKeeperLogout}">Logout </a> 
+			</li>
+	      </ul>
+	    </div>
+	  </div>
+	</nav>
+	<main class="container">
+		<h3>Book Keeper Panal</h3>
+		<section class="book card" id="book">
+			<h3>All Books</h3>
+				<div th:each="books : ${booksList}">
+			        <p>
+			            <span th:text="${books.book_id}"></span>
+			            |
+			            <span th:text="${books.category}"></span>
+			            |
+			            <span th:text="${books.title}"></span>
+						|
+						<span th:text="${books.language}"></span>
+			        </p>
+			    </div>	
+		</section>
+			
+		<section class="bookCategory card" id="bookCategory">
+			<h3>All Books Category </h3>
+					<div th:each="booksCategory : ${bookCategoryList}">
+				        <p>
+				            <span th:text="${booksCategory.category_id}"></span>
+				            |
+				            <span th:text="${booksCategory.category_name}"></span>
+				            |
+				            <span th:text="${booksCategory.description}"></span>
+							|
+							<span th:text="${booksCategory.status}"></span>
+				        </p>
+				    </div>	
+		</section>
+	
+	    <section class="bookCopy card" id="bookCopy">
+			<h3>All Books Copy</h3>
+				<div th:each="booksCopy : ${bookCopyList}">
+			        <p>
+			            <span th:text="${booksCopy.copy_id}"></span>
+			            |
+			            <span th:text="${booksCopy.shelf_id}"></span>
+			            |
+			            <span th:text="${booksCopy.book_id}"></span>
+						|
+						<span th:text="${booksCopy.book_condition}"></span>
+						|
+						<span th:text="${booksCopy.price}"></span>
+						|
+						<span th:text="${booksCopy.status}"></span>
+			        </p>
+			    </div>	
+		</section>
+	
+	    <section class="bookShelf card" id="bookShelf">
+			<h3>All Books Shelf</h3>
+				<div th:each="bookShelf : ${bookShelfList}">
+			        <p>
+			            <span th:text="${bookShelf.shelf_id}"></span>
+			            |
+			            <span th:text="${bookShelf.shelf_row}"></span>
+			            |
+			            <span th:text="${bookShelf.title}"></span>
+						|
+						<span th:text="${bookShelf.language}"></span>
+			        </p>
+			    </div>	
+		</section>	
+	</main>
+	
+	<!-- Bootstrap JS  -->
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
